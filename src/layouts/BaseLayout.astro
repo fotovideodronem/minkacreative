@@ -137,14 +137,14 @@ const structuredData = {
     <slot name="head" />
     <ClientRouter />
   </head>
-  <body>
+  <body class:list={{ 'has-mobile-sticky-bar': Astro.url.pathname !== '/' }}>
     <a class="skip-link" href="#hlavni-obsah">Přeskočit na obsah</a>
     <Header />
     <main id="hlavni-obsah">
       <slot />
     </main>
     <Footer />
-    <MobileStickyBar />
+    {Astro.url.pathname !== '/' && <MobileStickyBar />}
 
     <script>
       function initScrollReveal() {

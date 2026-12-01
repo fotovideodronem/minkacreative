@@ -26,11 +26,15 @@ body {
   flex-direction: column;
   background-color: var(--color-bg);
   color: var(--color-text);
+  padding-bottom: 0;
+}
+
+body.has-mobile-sticky-bar {
   padding-bottom: var(--mobile-bar-height);
 }
 
 @media (min-width: 64rem) {
-  body {
+  body.has-mobile-sticky-bar {
     padding-bottom: 0;
   }
 }

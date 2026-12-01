@@ -231,7 +231,7 @@
       const trigger = (event.target as HTMLElement | null)?.closest<HTMLElement>(
         '[data-lightbox-item]'
       );
-      if (!trigger) return;
+      if (!trigger || !dialog.isConnected) return;
 
       const group = trigger.dataset.lightboxGroup || '';
       const selector = group

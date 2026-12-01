@@ -3,11 +3,8 @@ import { Picture, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 /**
- * Masonry galerie podle sekce 6.2 zadání:
- * - zachovává původní poměr stran fotek bez posunu layoutu (CLS = 0)
- * - využívá astro:assets (AVIF + WebP, lazy loading)
- * - na mobilu 1 sloupec v přirozeném pořadí, na větších obrazovkách CSS sloupce
- * - každý snímek otevírá Lightbox
+ * Responzivní mozaika s řádky dopočítanými podle šířky kontejneru.
+ * Zachovává astro:assets, lazy loading i napojení na Lightbox.
  */
 export interface GalleryItem {
   image: ImageMetadata;
@@ -52,11 +49,17 @@ const resolvedItems = await Promise.all(
 
 <div
   class:list={['masonry-gallery', `masonry-gallery--cols-${columns}`]}
+  data-masonry-gallery
+  data-columns={columns}
   aria-label="Fotogalerie"
 >
   {
     resolvedItems.map((item, index) => (
-      <figure class="masonry-item" data-reveal>
+      <figure
+        class="masonry-item"
+        data-reveal
+        data-aspect-ratio={(item.image.width / item.image.height).toFixed(4)}
+      >
         <button
           type="button"
           class="masonry-item__trigger"
@@ -105,28 +108,110 @@ const resolvedItems = await Promise.all(
   }
 </div>
 
+<script>
+  function layoutMasonryGalleries() {
+    document.querySelectorAll<HTMLElement>('[data-masonry-gallery]').forEach((gallery) => {
+      const items = Array.from(gallery.querySelectorAll<HTMLElement>('.masonry-item'));
+      const width = gallery.clientWidth;
+      if (width === 0 || items.length === 0) return;
+
+      const targetHeight = width < 480 ? 160 : width < 768 ? 190 : width < 1024 ? 220 : 280;
+      const targetRatio = width / targetHeight;
+      const maxItemsPerRow =
+        width < 1024 ? 2 : Math.max(1, Number(gallery.dataset.columns) || 3);
+      const layouts = items.map((element) => ({
+        element,
+        ratio: Math.max(0.65, Math.min(Number(element.dataset.aspectRatio) || 1, 2.6)),
+      }));
+      const rows: { items: typeof layouts; ratio: number }[] = [];
+      let rowItems: typeof layouts = [];
+      let rowRatio = 0;
+
+      const finishRow = () => {
+        if (rowItems.length === 0) return;
+        rows.push({ items: rowItems, ratio: rowRatio });
+        rowItems = [];
+        rowRatio = 0;
+      };
+
+      layouts.forEach((item) => {
+        const nextRatio = rowRatio + item.ratio;
+        const currentIsCloser =
+          rowRatio >= targetRatio &&
+          Math.abs(rowRatio - targetRatio) <= Math.abs(nextRatio - targetRatio);
+
+        if (rowItems.length > 0 && (rowItems.length >= maxItemsPerRow || currentIsCloser)) {
+          finishRow();
+        }
+
+        rowItems.push(item);
+        rowRatio += item.ratio;
+      });
+      finishRow();
+
+      const lastRow = rows[rows.length - 1];
+      const previousRow = rows[rows.length - 2];
+      if (lastRow && previousRow && lastRow.items.length === 1) {
+        if (previousRow.items.length > 1) {
+          const movedItem = previousRow.items.pop();
+          if (movedItem) {
+            previousRow.ratio -= movedItem.ratio;
+            lastRow.items.unshift(movedItem);
+            lastRow.ratio += movedItem.ratio;
+          }
+        } else {
+          previousRow.items.push(...lastRow.items);
+          previousRow.ratio += lastRow.ratio;
+          rows.pop();
+        }
+      }
+
+      gallery.replaceChildren();
+
+      rows.forEach((row) => {
+        const rowElement = document.createElement('div');
+        rowElement.className = 'masonry-gallery__row';
+        rowElement.style.height = `${Math.min(
+          Math.max(width / row.ratio, width < 768 ? 120 : 160),
+          width < 768 ? 240 : 360
+        )}px`;
+        rowElement.style.gridTemplateColumns = row.items.map((item) => `${item.ratio}fr`).join(' ');
+        row.items.forEach(({ element }) => rowElement.append(element));
+        gallery.append(rowElement);
+      });
+    });
+  }
+
+  let masonryLayoutFrame = 0;
+  const scheduleMasonryLayout = () => {
+    cancelAnimationFrame(masonryLayoutFrame);
+    masonryLayoutFrame = requestAnimationFrame(layoutMasonryGalleries);
+  };
+
+  scheduleMasonryLayout();
+  window.addEventListener('resize', scheduleMasonryLayout, { passive: true });
+  document.addEventListener('astro:page-load', scheduleMasonryLayout);
+</script>
+
 <style>
   .masonry-gallery {
-    column-count: 1;
-    column-gap: var(--space-5);
+    display: grid;
+    gap: var(--space-5);
   }
 
-  @media (min-width: 48rem) {
-    .masonry-gallery {
-      column-count: 2;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .masonry-gallery--cols-3 {
-      column-count: 3;
-    }
+  .masonry-gallery__row {
+    display: grid;
+    gap: var(--space-5);
+    min-width: 0;
   }
 
   .masonry-item {
-    margin: 0 0 var(--space-5);
-    break-inside: avoid;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    margin: 0;
     display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
     gap: var(--space-2);
   }
 
@@ -134,6 +219,8 @@ const resolvedItems = await Promise.all(
     position: relative;
     display: block;
     width: 100%;
+    height: 100%;
+    min-height: 0;
     padding: 0;
     border: var(--border-thin) solid var(--color-border);
     border-radius: var(--radius-md);
@@ -150,12 +237,20 @@ const resolvedItems = await Promise.all(
   }
 
   .masonry-item__img {
+    display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+  }
+
+  .masonry-item__img :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     transition: transform var(--transition-slow);
   }
 
-  .masonry-item__trigger:hover .masonry-item__img {
+  .masonry-item__trigger:hover .masonry-item__img :global(img) {
     transform: scale(1.02);
   }
 

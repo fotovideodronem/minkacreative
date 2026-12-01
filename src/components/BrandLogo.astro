@@ -4,31 +4,17 @@ interface Props {
 }
 
 const { className = '' } = Astro.props;
-const mClipId = `brand-logo-m-${className.replace(/[^a-zA-Z0-9_-]/g, '-') || 'default'}`;
 ---
 
 <svg
   class:list={['brand-logo', className]}
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 320 108"
+  viewBox="0 0 295 50"
   aria-hidden="true"
   focusable="false"
 >
-  <defs>
-    <clipPath id={mClipId}>
-      <text class="brand-logo__m-mask" x="5" y="72">M</text>
-    </clipPath>
-  </defs>
-  <text class="brand-logo__wordmark" x="5" y="72">MINKA</text>
-  <rect
-    class="brand-logo__m-accent"
-    x="5"
-    y="0"
-    width="25"
-    height="80"
-    clip-path={`url(#${mClipId})`}
-  />
-  <text class="brand-logo__tagline" x="123.5" y="101" text-anchor="middle">CREATIVE</text>
+  <text class="brand-logo__wordmark" x="0" y="40">MINKA</text>
+  <text class="brand-logo__tagline" x="155" y="40">Creative</text>
 </svg>
 
 <style>
@@ -37,33 +23,21 @@ const mClipId = `brand-logo-m-${className.replace(/[^a-zA-Z0-9_-]/g, '-') || 'de
     width: 100%;
     height: auto;
     overflow: visible;
-    color: var(--color-text);
   }
 
   .brand-logo__wordmark {
-    fill: currentColor;
+    fill: #000;
     font-family: 'Space Grotesk', Arial, sans-serif;
-    font-size: 76px;
+    font-size: 43px;
     font-weight: 700;
     letter-spacing: 0.6px;
-  }
-
-  .brand-logo__m-mask {
-    font-family: 'Space Grotesk', Arial, sans-serif;
-    font-size: 76px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-  }
-
-  .brand-logo__m-accent {
-    fill: var(--color-accent);
   }
 
   .brand-logo__tagline {
-    fill: currentColor;
-    font-family: 'Inter', Arial, sans-serif;
-    font-size: 18px;
-    font-weight: 500;
-    letter-spacing: 0.6px;
+    fill: #000;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    font-size: 31px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
   }
 </style>
