@@ -151,7 +151,11 @@ const resolvedItems = await Promise.all(
 
       const lastRow = rows[rows.length - 1];
       const previousRow = rows[rows.length - 2];
-      if (lastRow && previousRow && lastRow.items.length === 1) {
+      if (lastRow && previousRow && lastRow.items.length === 1 && previousRow.items.length === 1) {
+        previousRow.items.push(...lastRow.items);
+        previousRow.ratio += lastRow.ratio;
+        rows.pop();
+      } else if (lastRow && previousRow && lastRow.items.length === 1) {
         if (previousRow.items.length > 1) {
           const movedItem = previousRow.items.pop();
           if (movedItem) {
@@ -199,7 +203,7 @@ const resolvedItems = await Promise.all(
     gap: var(--space-5);
   }
 
-  .masonry-gallery__row {
+  :global(.masonry-gallery__row) {
     display: grid;
     gap: var(--space-5);
     min-width: 0;
@@ -236,13 +240,7 @@ const resolvedItems = await Promise.all(
     border-color: var(--color-accent);
   }
 
-  .masonry-item__img {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  .masonry-item__img :global(img) {
+  :global(img.masonry-item__img) {
     display: block;
     width: 100%;
     height: 100%;
@@ -250,7 +248,7 @@ const resolvedItems = await Promise.all(
     transition: transform var(--transition-slow);
   }
 
-  .masonry-item__trigger:hover .masonry-item__img :global(img) {
+  .masonry-item__trigger:hover :global(img.masonry-item__img) {
     transform: scale(1.02);
   }
 
