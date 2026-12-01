@@ -33,6 +33,11 @@ export interface ClientLogo {
 
 const socialLinks: SocialLink[] = siteSettings.socialLinks;
 const clientLogos: ClientLogo[] = siteSettings.clientLogos;
+const analyticsProvider = siteSettings.analytics?.provider as
+  | 'none'
+  | 'plausible'
+  | 'umami'
+  | undefined;
 
 /**
  * Jedna proměnná pro přepnutí varianty vzhledu celého webu.
@@ -57,15 +62,26 @@ export const siteConfig = {
     },
   },
 
+  ctaDefaults: {
+    eyebrow: siteSettings.ctaDefaults?.eyebrow || 'Nezávazná poptávka',
+    heading:
+      siteSettings.ctaDefaults?.heading ||
+      '[DOPLNIT: Výzva k akci — např. Máte projekt v plánu?]',
+    summary:
+      siteSettings.ctaDefaults?.summary ||
+      '[DOPLNIT: Krátká věta o tom, co stačí napsat do poptávky a do kdy se ozveš.]',
+    ctaLabel: siteSettings.ctaDefaults?.ctaLabel || 'Poslat poptávku',
+  },
+
   form: {
-    endpoint: 'https://formspree.io/f/myewagad',
-    successUrl: '/dekuji/',
+    endpoint: siteSettings.form?.endpoint || 'https://formspree.io/f/myewagad',
+    successUrl: siteSettings.form?.successUrl || '/dekuji/',
   },
 
   analytics: {
-    provider: 'none' as 'none' | 'plausible' | 'umami',
-    scriptUrl: '',
-    siteId: '',
+    provider: (analyticsProvider || 'none') as 'none' | 'plausible' | 'umami',
+    scriptUrl: siteSettings.analytics?.scriptUrl || '',
+    siteId: siteSettings.analytics?.siteId || '',
   },
 
   socialLinks,

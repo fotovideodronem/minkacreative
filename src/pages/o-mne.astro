@@ -5,14 +5,13 @@ import SectionHeader from '../components/SectionHeader.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import ContactCtaBand from '../components/ContactCtaBand.astro';
 import portraitImg from '../assets/placeholders/portrait-3x4.png';
-import { getPageCopy } from '../utils/pageCopy';
+import aboutPage from '../content/about-page.json';
 import { getMediaLibrary, getMediaRecord, requireMediaImage } from '../utils/media';
 
-const pageCopy = await getPageCopy('o-mne');
 const mediaLibrary = await getMediaLibrary();
 const portraitMedia = getMediaRecord(
   mediaLibrary,
-  pageCopy?.data.heroMedia,
+  aboutPage.portraitMedia,
   'about page portrait'
 );
 const portrait = portraitMedia
@@ -22,8 +21,8 @@ const portraitAlt = portraitMedia?.alt || '[DOPLNIT: Reálný portrét Jakuba Mi
 ---
 
 <BaseLayout
-  title={pageCopy?.data.seoTitle || 'O mně | Jakub Minka | Minka Creative'}
-  description={pageCopy?.data.seoDescription || 'Jakub Minka — fotograf a tvůrce videí působící ve Vlašimi, Benešově, Praze a okolí.'}
+  title={aboutPage.seoTitle}
+  description={aboutPage.seoDescription}
   image={portrait.src}
 >
   {portraitMedia && (
@@ -34,7 +33,7 @@ const portraitAlt = portraitMedia?.alt || '[DOPLNIT: Reálný portrét Jakuba Mi
       set:html={JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'ImageObject',
-        name: portraitMedia.seoTitle || 'Jakub Minka',
+        name: portraitMedia.seoTitle || aboutPage.heading,
         description: portraitMedia.seoDescription || portraitAlt,
         caption: portraitAlt,
         contentUrl: new URL(portrait.src, Astro.site).toString(),
@@ -44,22 +43,10 @@ const portraitAlt = portraitMedia?.alt || '[DOPLNIT: Reálný portrét Jakuba Mi
   <section class="section">
     <div class="container about-grid">
       <div class="about-copy">
-        <span class="eyebrow">O mně</span>
-        <h1>Jakub Minka</h1>
-        <p class="lead">
-          Jsem fotograf a tvůrce videí se zaměřením na firmy, stavebnictví,
-          architekturu, obce a akce. Snímky i video tvořím tak, aby se daly
-          prakticky použít na webu, v tisku i na sociálních sítích.
-        </p>
-        <p>
-          Pracuji u zákazníka i na místě realizace ve Vlašimi, Benešově,
-          Praze a okolí. Před každou zakázkou upřesním účel výstupů,
-          důležité detaily, harmonogram a způsob dodání.
-        </p>
-        <p>
-          [DOPLNIT: Krátké reálné zkušenosti, vzdělání, vybavení nebo
-          významné milníky — pouze údaje, které lze doložit.]
-        </p>
+        <span class="eyebrow">{aboutPage.eyebrow}</span>
+        <h1>{aboutPage.heading}</h1>
+        <p class="lead">{aboutPage.lead}</p>
+        {aboutPage.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
       </div>
       <Picture
         src={portrait}
@@ -76,23 +63,16 @@ const portraitAlt = portraitMedia?.alt || '[DOPLNIT: Reálný portrét Jakuba Mi
   <section class="section section--surface">
     <div class="container">
       <SectionHeader
-        eyebrow="Práce"
-        heading="Jak spolupráce probíhá"
-        lead="Dohoda je jednoduchá a většina rozhodnutí padne ještě před natáčením."
+        eyebrow={aboutPage.processEyebrow}
+        heading={aboutPage.processHeading}
+        lead={aboutPage.processLead}
       />
-      <ProcessSteps
-        steps={[
-          { title: 'Účel a rozsah', description: 'Upřesníme, kde budou výstupy použité a co musí zachytit.' },
-          { title: 'Příprava', description: 'Dohodneme místo, čas, přístup, osoby i případné povolení.' },
-          { title: 'Realizace', description: 'Na místě pracuji systematicky podle předem sjednaného plánu.' },
-          { title: 'Dodání', description: 'Výstupy upravím a předám ve sjednaném formátu a termínu.' },
-        ]}
-      />
+      <ProcessSteps steps={aboutPage.processSteps} />
     </div>
   </section>
   <ContactCtaBand
-    heading="Máte projekt nebo konkrétní termín?"
-    summary="Pošlete základní informace o místě, účelu materiálů a předpokládaném termínu. Ozvu se s dalšími dotazy."
+    heading={aboutPage.ctaHeading}
+    summary={aboutPage.ctaSummary}
   />
 </BaseLayout>
 

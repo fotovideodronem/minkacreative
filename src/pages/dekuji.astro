@@ -1,21 +1,26 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
+import { getPageCopy } from '../utils/pageCopy';
+
+const pageCopy = await getPageCopy('dekuji');
+const eyebrow = pageCopy?.data.eyebrow || 'Poptávka odeslána';
+const heading = pageCopy?.data.heading || 'Děkuji za zprávu';
+const lead =
+  pageCopy?.data.lead ||
+  'Vaše poptávka byla přijata. O další podrobnosti se ozvu; pokud je řešení časově citlivé, můžete mi napsat nebo zavolat přímo.';
 ---
 
 <BaseLayout
-  title="Poptávka odeslána | Minka Creative"
-  description="Potvrzení odeslání nezávazné poptávky."
+  title={pageCopy?.data.seoTitle || 'Poptávka odeslána | Minka Creative'}
+  description={pageCopy?.data.seoDescription || 'Potvrzení odeslání nezávazné poptávky.'}
   noindex={true}
 >
   <section class="section">
     <div class="container thank-you">
-      <span class="eyebrow">Poptávka odeslána</span>
-      <h1>Děkuji za zprávu</h1>
-      <p class="lead">
-        Vaše poptávka byla přijata. O další podrobnosti se ozvu; pokud je řešení
-        časově citlivé, můžete mi napsat nebo zavolat přímo.
-      </p>
+      <span class="eyebrow">{eyebrow}</span>
+      <h1>{heading}</h1>
+      <p class="lead">{lead}</p>
       <div class="thank-you__actions">
         <Button href="/portfolio/" variant="primary">Podívat se na portfolio</Button>
         <Button href="/" variant="secondary">Zpět na titulku</Button>

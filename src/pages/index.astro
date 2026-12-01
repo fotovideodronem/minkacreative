@@ -13,7 +13,7 @@ import ClientLogoMarquee from '../components/ClientLogoMarquee.astro';
 import ContactCtaBand from '../components/ContactCtaBand.astro';
 import { siteConfig } from '../config/site';
 import { getCollection } from 'astro:content';
-import { getPageCopy } from '../utils/pageCopy';
+import homePage from '../content/home-page.json';
 import {
   getMediaLibrary,
   getMediaRecord,
@@ -31,34 +31,11 @@ import portraitImg from '../assets/placeholders/portrait-3x4.png';
 import tallImg from '../assets/placeholders/tall-4x5.png';
 import squareImg from '../assets/placeholders/square-1x1.png';
 
-const coreServices = [
-  {
-    eyebrow: 'Foto',
-    title: 'Fotografické služby',
-    summary: '[DOPLNIT: Jedna věta — co fotíš, v jakých formátech a za jakou dobu dodáváš.]',
-    href: '/sluzby/foto/',
-    image: landscapeImg,
-    imageAlt: '[DOPLNIT: Zástupný snímek pro fotografické služby]',
-    priceNote: '[DOPLNIT: Od ... Kč]',
-  },
-  {
-    eyebrow: 'Video',
-    title: 'Videoprodukce',
-    summary: '[DOPLNIT: Jedna věta — firemní videa, reelsky, reportáže od nápadu po střih.]',
-    href: '/sluzby/video/',
-    image: heroPoster,
-    imageAlt: '[DOPLNIT: Zástupný snímek pro videoprodukci]',
-    priceNote: '[DOPLNIT: Od ... Kč]',
-  },
-  {
-    eyebrow: 'Dron',
-    title: 'Letecké záběry dronem',
-    summary: '[DOPLNIT: Jedna věta — letecké foto i video pro stavby, reality, obce a akce.]',
-    href: '/sluzby/dron/',
-    image: fullBleedImg,
-    imageAlt: '[DOPLNIT: Zástupný snímek pro záběry dronem]',
-    priceNote: '[DOPLNIT: Od ... Kč]',
-  },
+const servicePlaceholderImages = [landscapeImg, heroPoster, fullBleedImg];
+const servicePlaceholderAlts = [
+  '[DOPLNIT: Zástupný snímek pro fotografické služby]',
+  '[DOPLNIT: Zástupný snímek pro videoprodukci]',
+  '[DOPLNIT: Zástupný snímek pro záběry dronem]',
 ];
 
 const segmentLinks = siteConfig.navigation.servicesGroups[1]?.items ?? [];
@@ -96,39 +73,19 @@ const showcaseGallery = [
   },
 ];
 
-const trustFacts = [
-  {
-    label: 'Zkušenosti',
-    value: '[OVĚŘIT: 8+ let praxe v foto a video produkci]',
-  },
-  {
-    label: 'Technika a dron',
-    value: '[OVĚŘIT: Vlastní technika, licence a pojištění pro dron]',
-  },
-  {
-    label: 'Produkce na klíč',
-    value: '[OVĚŘIT: Kompletní realizace od přípravy po střih]',
-  },
-  {
-    label: 'Působnost',
-    value: `${siteConfig.contact.serviceArea} (${siteConfig.contact.secondaryArea})`,
-  },
-];
-
-const homeCopy = await getPageCopy('home');
 const mediaLibrary = await getMediaLibrary();
 const homeHeroMedia = getMediaRecord(
   mediaLibrary,
-  homeCopy?.data.heroMedia,
+  homePage.hero.media,
   'home page hero'
 );
 const fullBleedMedia = getMediaRecord(
   mediaLibrary,
-  homeCopy?.data.fullBleedMedia,
+  homePage.fullBleed.media,
   'home page full-bleed image'
 );
-const homeGallery = homeCopy?.data.galleryMedia.length
-  ? homeCopy.data.galleryMedia.map((mediaId) =>
+const homeGallery = homePage.gallery.media.length
+  ? homePage.gallery.media.map((mediaId) =>
       toGalleryItem(
         requireMediaRecord(mediaLibrary, mediaId, 'home page gallery'),
         'home page gallery'
@@ -137,31 +94,34 @@ const homeGallery = homeCopy?.data.galleryMedia.length
   : showcaseGallery;
 const homeVideoRecord = getMediaRecord(
   mediaLibrary,
-  homeCopy?.data.videoMedia,
+  homePage.video.media,
   'home page video'
 );
 const homeVideo = homeVideoRecord
   ? toVideoPreview(homeVideoRecord, 'home page video')
   : undefined;
-const homeServiceMediaIds = [
-  homeCopy?.data.photoServiceMedia,
-  homeCopy?.data.videoServiceMedia,
-  homeCopy?.data.droneServiceMedia,
-];
-const homeServices = coreServices.map((service, index) => {
+
+const homeServices = homePage.services.items.map((service, index) => {
   const media = getMediaRecord(
     mediaLibrary,
-    homeServiceMediaIds[index],
-    `home page ${service.eyebrow} service card`
+    service.media,
+    `home page ${service.eyebrow || service.title} service card`
   );
-  return media
-    ? {
-        ...service,
-        image: requireMediaImage(media, `home page ${service.eyebrow} service card`),
-        imageAlt: media.alt,
-      }
-    : service;
+  const fallbackImg = servicePlaceholderImages[index % servicePlaceholderImages.length];
+  const fallbackAlt = servicePlaceholderAlts[index % servicePlaceholderAlts.length];
+  return {
+    eyebrow: service.eyebrow,
+    title: service.title,
+    summary: service.summary,
+    href: service.href,
+    priceNote: service.priceNote,
+    image: media
+      ? requireMediaImage(media, `home page ${service.eyebrow || service.title} service card`)
+      : fallbackImg,
+    imageAlt: media?.alt || fallbackAlt,
+  };
 });
+
 const featuredProjects = (await getCollection('projects'))
   .filter(({ data }) => data.featured)
   .sort((a, b) => a.data.order - b.data.order)
@@ -197,6 +157,7 @@ const featuredProjects = (await getCollection('projects'))
       relationship: entry.data.relationship,
     };
   });
+
 const clientLogos = siteConfig.clientLogos.map((logo) => {
   const media = requireMediaRecord(
     mediaLibrary,
@@ -209,6 +170,7 @@ const clientLogos = siteConfig.clientLogos.map((logo) => {
     alt: logo.alt || media.alt,
   };
 });
+
 const homeMediaStructuredData = [
   ...(homeHeroMedia
     ? [
@@ -217,7 +179,7 @@ const homeMediaStructuredData = [
           name: homeHeroMedia.seoTitle || 'Minka Creative - úvodní fotografie',
           description:
             homeHeroMedia.seoDescription ||
-            homeCopy?.data.seoDescription ||
+            homePage.seoDescription ||
             'Ukázková fotografie služeb Minka Creative.',
           caption: homeHeroMedia.alt,
           contentUrl: new URL(
@@ -236,7 +198,7 @@ const homeMediaStructuredData = [
           description:
             homeVideo.description ||
             homeVideo.caption ||
-            homeCopy?.data.seoDescription ||
+            homePage.seoDescription ||
             'Video ukázka Minka Creative.',
           thumbnailUrl: new URL(homeVideo.poster.src, Astro.site).toString(),
           contentUrl: homeVideo.videoUrl,
@@ -244,19 +206,21 @@ const homeMediaStructuredData = [
       ]
     : []),
 ];
-const homeSummaryFallback = `[DOPLNIT: Souhrn na 50 až 80 slov, který přímo odpovídá na otázky: kdo
-  (Jakub Minka / Minka Creative), co (foto, video, dron), pro koho (firmy,
-  stavební firmy a developeři, realitky a architekti, obce, akce a maturitní
-  plesy), kde (Vlašim, Benešov, Středočeský kraj, Praha) a orientační cena od.]`;
+
 const testimonials = (await getCollection('testimonials'))
   .filter(({ data }) => data.published)
   .sort((a, b) => a.data.order - b.data.order);
+
+const heroPosterImage = homeHeroMedia
+  ? requireMediaImage(homeHeroMedia, 'home page hero')
+  : heroPoster;
+const introIsPlaceholder = homePage.intro.text.trim().startsWith('[DOPLNIT:');
 ---
 
 <BaseLayout
-  title="Minka Creative | Fotograf a tvůrce videí — Vlašim, Benešov, Praha"
-  description="[DOPLNIT: Popis titulní stránky — foto, video a dron pro firmy, stavby, reality, obce a akce.]"
-  image={homeHeroMedia ? requireMediaImage(homeHeroMedia, 'home page social image').src : undefined}
+  title={homePage.seoTitle}
+  description={homePage.seoDescription}
+  image={homeHeroMedia ? heroPosterImage.src : undefined}
 >
   {homeMediaStructuredData.length > 0 && (
     <script
@@ -272,31 +236,36 @@ const testimonials = (await getCollection('testimonials'))
 
   <!-- 1. Hero s videem / posterem přes celou šířku -->
   <HeroSection
-    eyebrow={homeCopy?.data.eyebrow || 'Minka Creative · Foto · Video · Dron'}
-    heading={homeCopy?.data.heading || '[DOPLNIT: Hlavní nadpis titulky — krátký a srozumitelný]'}
-    lead={homeCopy?.data.lead || '[DOPLNIT: Jedna stručná věta, co děláš, pro koho a kde působíš.]'}
-    poster={homeHeroMedia ? requireMediaImage(homeHeroMedia, 'home page hero') : heroPoster}
+    eyebrow={homePage.hero.eyebrow}
+    heading={homePage.hero.heading}
+    lead={homePage.hero.lead}
+    poster={heroPosterImage}
     posterAlt={homeHeroMedia?.alt || '[DOPLNIT: Popis hlavního náhledového snímku titulky]'}
-    primaryCta={{ label: 'Nezávazná poptávka', href: '/kontakt/' }}
-    secondaryCta={{ label: 'Portfolio', href: '/portfolio/' }}
+    videoSrc={homePage.hero.videoUrl || undefined}
+    primaryCta={{
+      label: homePage.hero.primaryCtaLabel || 'Nezávazná poptávka',
+      href: homePage.hero.primaryCtaHref || '/kontakt/',
+    }}
+    secondaryCta={{
+      label: homePage.hero.secondaryCtaLabel || 'Portfolio',
+      href: homePage.hero.secondaryCtaHref || '/portfolio/',
+    }}
   />
 
   <!-- 2. Krátký souhrn (SEO / AI search 50–80 slov) a fakta důvěry -->
   <section class="section">
     <div class="container home-intro">
       <div class="home-intro__summary">
-        <span class="eyebrow">Přehled</span>
-        <h2>{homeCopy?.data.summary || '[DOPLNIT: Nadpis souhrnu — kdo jsem a komu pomáhám]'}</h2>
-        <div class="home-placeholder-box">
-          <p>
-            {homeCopy?.data.summaryText || homeSummaryFallback}
-          </p>
+        <span class="eyebrow">{homePage.intro.eyebrow}</span>
+        <h2>{homePage.intro.heading}</h2>
+        <div class:list={[{ 'home-placeholder-box': introIsPlaceholder }]}>
+          <p>{homePage.intro.text}</p>
         </div>
       </div>
 
       <dl class="home-trust" aria-label="Základní údaje a záruky">
         {
-          trustFacts.map((fact) => (
+          homePage.intro.trustFacts.map((fact) => (
             <div class="home-trust__item">
               <dt>{fact.label}</dt>
               <dd>{fact.value}</dd>
@@ -311,9 +280,9 @@ const testimonials = (await getCollection('testimonials'))
   <section class="section section--surface">
     <div class="container home-stack">
       <SectionHeader
-        eyebrow="Služby"
-        heading="[DOPLNIT: Nadpis sekce služeb — foto, video a dron]"
-        lead="[DOPLNIT: Stručný popis hlavních pilířů a rozcestník podle typu zakázky.]"
+        eyebrow={homePage.services.eyebrow}
+        heading={homePage.services.heading}
+        lead={homePage.services.lead}
         actionLabel="Všechny služby"
         actionHref="/sluzby/"
       />
@@ -356,9 +325,9 @@ const testimonials = (await getCollection('testimonials'))
   <section class="section">
     <div class="container home-stack">
       <SectionHeader
-        eyebrow="Portfolio"
-        heading="[DOPLNIT: Vybrané realizace]"
-        lead="[DOPLNIT: Krátký úvod k vybraným zakázkám z reálných projektů.]"
+        eyebrow={homePage.portfolio.eyebrow}
+        heading={homePage.portfolio.heading}
+        lead={homePage.portfolio.lead}
         actionLabel="Celé portfolio"
         actionHref="/portfolio/"
       />
@@ -387,13 +356,13 @@ const testimonials = (await getCollection('testimonials'))
 
   <!-- 5. Sekce přes celou šířku obrazovky -->
   <FullBleedSection
-    eyebrow="[DOPLNIT: Štítek celošířkové sekce]"
-    heading="[DOPLNIT: Silný vizuální předěl — např. letecké záběry nebo stavby]"
-    summary="[DOPLNIT: Jedna až dvě věty přes fotografii s odkazem na konkrétní službu nebo poptávku.]"
+    eyebrow={homePage.fullBleed.eyebrow}
+    heading={homePage.fullBleed.heading}
+    summary={homePage.fullBleed.summary}
     image={fullBleedMedia ? requireMediaImage(fullBleedMedia, 'home page full-bleed image') : fullBleedImg}
     imageAlt={fullBleedMedia?.alt || '[DOPLNIT: Popis celošířkového snímku]'}
-    ctaLabel="Zjistit více"
-    ctaHref="/sluzby/dron/"
+    ctaLabel={homePage.fullBleed.ctaLabel || 'Zjistit více'}
+    ctaHref={homePage.fullBleed.ctaHref || '/sluzby/dron/'}
     height="md"
   />
 
@@ -401,9 +370,9 @@ const testimonials = (await getCollection('testimonials'))
   <section class="section section--surface">
     <div class="container container--narrow home-stack">
       <SectionHeader
-        eyebrow="Video ukázka"
-        heading="[DOPLNIT: Showreel nebo ukázkové video z produkce]"
-        lead="[DOPLNIT: Krátký popis videa — externí přehrávač se načte až po kliknutí.]"
+        eyebrow={homePage.video.eyebrow}
+        heading={homePage.video.heading}
+        lead={homePage.video.lead}
       />
 
       <VideoBlock
@@ -421,9 +390,9 @@ const testimonials = (await getCollection('testimonials'))
   <section class="section">
     <div class="container home-stack">
       <SectionHeader
-        eyebrow="Výběr snímků"
-        heading="[DOPLNIT: Ukázka z posledních zakázek]"
-        lead="Kliknutím na libovolnou fotografii otevřeš náhled přes celou obrazovku."
+        eyebrow={homePage.gallery.eyebrow}
+        heading={homePage.gallery.heading}
+        lead={homePage.gallery.lead}
       />
 
       <MasonryGallery items={homeGallery} galleryId="titulka-vyber" />
@@ -434,9 +403,9 @@ const testimonials = (await getCollection('testimonials'))
   <section class="section section--surface">
     <div class="container home-stack">
       <SectionHeader
-        eyebrow="Reference"
-        heading="[DOPLNIT: Co říkají klienti]"
-        lead="[DOPLNIT: Pouze ověřené a schválené reference ze skutečných zakázek.]"
+        eyebrow={homePage.testimonials.eyebrow}
+        heading={homePage.testimonials.heading}
+        lead={homePage.testimonials.lead}
         actionLabel="Všechny reference"
         actionHref="/reference/"
       />
@@ -456,7 +425,10 @@ const testimonials = (await getCollection('testimonials'))
   <ClientLogoMarquee logos={clientLogos} />
 
   <!-- 9. Závěrečný blok Kontakt a Poptávka -->
-  <ContactCtaBand />
+  <ContactCtaBand
+    heading={homePage.cta.heading || undefined}
+    summary={homePage.cta.summary || undefined}
+  />
 
   <Lightbox />
 </BaseLayout>

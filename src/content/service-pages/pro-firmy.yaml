@@ -1,0 +1,59 @@
+pageKey: pro-firmy
+seoTitle: "Foto a video pro firmy a značky | Minka Creative"
+seoDescription: "Firemní fotografie a videa pro prezentaci, reklamu, zaměstnance a sociální sítě."
+eyebrow: "Pro firmy a značky"
+heading: "Foto a video pro firmy, které chcete ukázat kvalitně"
+lead: "Pomohu firmám vytvořit vizuální materiál pro web, prezentace, tisk i sociální sítě. Zaměřuji se na výrobní prostředí, lidi, produkty a konkrétní příběh firmy."
+summary: "Před natáčením upřesníme účel materiálů, cílovou skupinu, počet výstupů a požadovaný styl. Vhodně spojíme celkové pohledy, detaily a reálný průběh práce, aby výsledky odpovídaly tomu, jak firma skutečně funguje."
+specs:
+  - label: "Služby"
+    value: "Foto, video, dron"
+    isPlaceholder: false
+  - label: "Použití"
+    value: "Web, tisk, sociální sítě"
+    isPlaceholder: false
+  - label: "Dodání"
+    value: "[DOPLNIT: termín dodání]"
+    isPlaceholder: true
+  - label: "Oblast"
+    value: "Vlašim, Benešov, Praha a okolí"
+    isPlaceholder: false
+benefitsHeading: "Obsah podle cílů firmy"
+benefitsLead: ""
+benefits:
+  - title: "Firemní prezentace"
+    description: "Autentický pohled na tým, budovy, procesy a prostředí firmy."
+  - title: "Produkty a služby"
+    description: "Snímky i krátká videa zaměřená na to, co firma nabízí."
+  - title: "Obsah pro sociální sítě"
+    description: "Dynamický materiál ve formátech vhodných pro běžné kanály."
+  - title: "Jednotná vizuální péče"
+    description: "Opakované natáčení lze vést jednotným stylem a barevností."
+galleryHeading: "Ukázky firemní práce"
+galleryLead: ""
+galleryMedia: []
+processHeading: "Jak spolupráce probíhá"
+processLead: ""
+processSteps:
+  - title: "Briefing"
+    description: "Určíme cíl, kanály použití, termín a hlavní sdělení."
+  - title: "Příprava"
+    description: "Dohodneme plán záběrů, požadavky na prostředí a účastníky."
+  - title: "Realizace"
+    description: "Na místě zachytíme celky i detaily bez zbytečných průtahů."
+  - title: "Dodání"
+    description: "Materiály upravíme a předáme ve sjednaných formátech."
+projectsHeading: "Související realizace"
+projectsLead: ""
+relatedProjects: []
+faqHeading: "Časté otázky ke službě"
+faqLead: ""
+faq:
+  - question: "Funguje spolupráce i pro jednorázovou reklamu?"
+    answer: "Ano. Mohu připravit jednu konkrétní fotoseanci i krátké video."
+  - question: "Můžeme natáčet během běžného provozu firmy?"
+    answer: "Ano, plán nastavíme tak, aby vzniklý materiál co nejméně ovlivnil provoz."
+  - question: "Dodáváte materiály i pro sociální sítě?"
+    answer: "Ano. Formáty a rozměry exportů domluvíme podle konkrétních kanálů."
+ctaHeading: ""
+ctaSummary: ""

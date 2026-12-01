@@ -15,10 +15,10 @@ interface Props {
 }
 
 const {
-  eyebrow = 'Nezávazná poptávka',
-  heading = '[DOPLNIT: Výzva k akci — např. Máte projekt v plánu?]',
-  summary = '[DOPLNIT: Krátká věta o tom, co stačí napsat do poptávky a do kdy se ozveš.]',
-  ctaLabel = 'Poslat poptávku',
+  eyebrow = siteConfig.ctaDefaults.eyebrow,
+  heading = siteConfig.ctaDefaults.heading,
+  summary = siteConfig.ctaDefaults.summary,
+  ctaLabel = siteConfig.ctaDefaults.ctaLabel,
   ctaHref = siteConfig.navigation.cta.href,
 } = Astro.props;
 

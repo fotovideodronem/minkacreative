@@ -67,6 +67,20 @@ const projectVideo = videoMedia
 
 const { Content } = await render(entry);
 
+let resolvedTestimonial = data.testimonial?.published ? data.testimonial : undefined;
+if (data.testimonialRef) {
+  const allTestimonials = await getCollection('testimonials');
+  const linked = allTestimonials.find((t) => t.id === data.testimonialRef);
+  if (linked?.data.published) {
+    resolvedTestimonial = {
+      quote: linked.data.quote,
+      author: linked.data.author,
+      company: linked.data.company,
+      published: linked.data.published,
+    };
+  }
+}
+
 // Zobrazit jméno klienta jen pokud je to povoleno
 const showClient = data.showClientName && data.relationship === 'direct';
 
@@ -296,14 +310,14 @@ const projectStructuredData = {
   </section>
 
   {/* ---- Reference ---- */}
-  {data.testimonial?.published && (
+  {resolvedTestimonial?.published && (
     <section class="section">
       <div class="container" style="max-width: 720px;">
         <TestimonialCard
-          quote={data.testimonial.quote}
-          author={data.testimonial.author}
-          company={data.testimonial.company}
-          published={data.testimonial.published}
+          quote={resolvedTestimonial.quote}
+          author={resolvedTestimonial.author}
+          company={resolvedTestimonial.company}
+          published={resolvedTestimonial.published}
         />
       </div>
     </section>

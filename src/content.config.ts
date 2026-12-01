@@ -3,8 +3,7 @@ import { glob } from 'astro/loaders';
 
 /**
  * Content Collections — Minka Creative (Astro v7+).
- * Každý projekt = jeden Markdown soubor v src/content/projects/.
- * Obrázky odkazovány relativní cestou; Astro je zpracuje přes astro:assets.
+ * Jednotlivé kolekce odpovídají schématu v keystatic.config.ts.
  */
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.{mdoc,yaml}', base: './src/content/projects' }),
@@ -31,7 +30,7 @@ const projects = defineCollection({
       brief: z.string().optional(),
       result: z.string().optional(),
 
-      // Library references are preferred; direct image paths remain for existing entries.
+      // Upřednostňujeme odkazy do knihovny médií; přímé cesty zůstávají pro starší záznamy.
       coverMedia: z.string().nullish(),
       galleryMedia: z.array(z.string()).default([]),
       videoMedia: z.string().nullish(),
@@ -54,7 +53,8 @@ const projects = defineCollection({
       videoTitle: z.string().nullish(),
       videoDuration: z.string().nullish(),
 
-      // Citát klienta
+      // Propojená reference ze seznamu nebo vnořený citát
+      testimonialRef: z.string().nullish(),
       testimonial: z
         .object({
           quote: z.string(),
@@ -75,41 +75,43 @@ const projects = defineCollection({
 });
 
 const media = defineCollection({
-    loader: glob({ pattern: '**/*.yaml', base: './src/content/media' }),
-    schema: ({ image }) =>
-      z
-        .object({
-          title: z.string(),
-          kind: z.enum(['image', 'video']).default('image'),
-          category: z.enum(['home', 'services', 'portfolio', 'about', 'logos', 'other']).default('other'),
-          image: image().nullish(),
-          videoUrl: z.string().nullish(),
-          alt: z.string().default(''),
-          caption: z.string().nullish(),
-          description: z.string().nullish(),
-          credit: z.string().nullish(),
-          tags: z.array(z.string()).default([]),
-          seoTitle: z.string().nullish(),
-          seoDescription: z.string().nullish(),
-          videoDuration: z.string().nullish(),
-        })
-        .superRefine((entry, context) => {
-          if (!entry.image) {
-            context.addIssue({
-              code: z.ZodIssueCode.custom,
-              path: ['image'],
-              message: 'Každý záznam musí obsahovat obrázek nebo náhled videa.',
-            });
-          }
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/media' }),
+  schema: ({ image }) =>
+    z
+      .object({
+        title: z.string(),
+        kind: z.enum(['image', 'video']).default('image'),
+        category: z
+          .enum(['home', 'services', 'portfolio', 'about', 'logos', 'other'])
+          .default('other'),
+        image: image().nullish(),
+        videoUrl: z.string().nullish(),
+        alt: z.string().default(''),
+        caption: z.string().nullish(),
+        description: z.string().nullish(),
+        credit: z.string().nullish(),
+        tags: z.array(z.string()).default([]),
+        seoTitle: z.string().nullish(),
+        seoDescription: z.string().nullish(),
+        videoDuration: z.string().nullish(),
+      })
+      .superRefine((entry, context) => {
+        if (!entry.image) {
+          context.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['image'],
+            message: 'Každý záznam musí obsahovat obrázek nebo náhled videa.',
+          });
+        }
 
-          if (entry.kind === 'video' && !entry.videoUrl) {
-            context.addIssue({
-              code: z.ZodIssueCode.custom,
-              path: ['videoUrl'],
-              message: 'Video záznam musí obsahovat URL videa.',
-            });
-          }
-        }),
+        if (entry.kind === 'video' && !entry.videoUrl) {
+          context.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['videoUrl'],
+            message: 'Video záznam musí obsahovat URL videa.',
+          });
+        }
+      }),
 });
 
 const testimonials = defineCollection({
@@ -135,6 +137,68 @@ const faqs = defineCollection({
   }),
 });
 
+const servicePages = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/service-pages' }),
+  schema: z.object({
+    pageKey: z.string(),
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
+    eyebrow: z.string().optional(),
+    heading: z.string().optional(),
+    lead: z.string().optional(),
+    summary: z.string().optional(),
+    heroMedia: z.string().nullish(),
+    specs: z
+      .array(
+        z.object({
+          label: z.string(),
+          value: z.string(),
+          isPlaceholder: z.boolean().default(false),
+        })
+      )
+      .default([]),
+    benefitsHeading: z.string().optional(),
+    benefitsLead: z.string().optional(),
+    benefits: z
+      .array(
+        z.object({
+          title: z.string(),
+          description: z.string(),
+        })
+      )
+      .default([]),
+    galleryHeading: z.string().optional(),
+    galleryLead: z.string().optional(),
+    galleryMedia: z.array(z.string()).default([]),
+    videoMedia: z.string().nullish(),
+    processHeading: z.string().optional(),
+    processLead: z.string().optional(),
+    processSteps: z
+      .array(
+        z.object({
+          title: z.string(),
+          description: z.string(),
+        })
+      )
+      .default([]),
+    projectsHeading: z.string().optional(),
+    projectsLead: z.string().optional(),
+    relatedProjects: z.array(z.string()).default([]),
+    faqHeading: z.string().optional(),
+    faqLead: z.string().optional(),
+    faq: z
+      .array(
+        z.object({
+          question: z.string(),
+          answer: z.string(),
+        })
+      )
+      .default([]),
+    ctaHeading: z.string().optional(),
+    ctaSummary: z.string().optional(),
+  }),
+});
+
 const pageCopy = defineCollection({
   loader: glob({ pattern: '**/*.yaml', base: './src/content/page-copy' }),
   schema: z.object({
@@ -144,20 +208,14 @@ const pageCopy = defineCollection({
     eyebrow: z.string().optional(),
     heading: z.string().optional(),
     lead: z.string().optional(),
-    summary: z.string().optional(),
-    summaryText: z.string().optional(),
-    heroMedia: z.string().nullish(),
-    fullBleedMedia: z.string().nullish(),
-    galleryMedia: z.array(z.string()).default([]),
-    videoMedia: z.string().nullish(),
-    photoServiceMedia: z.string().nullish(),
-    videoServiceMedia: z.string().nullish(),
-    droneServiceMedia: z.string().nullish(),
-    companyServiceMedia: z.string().nullish(),
-    constructionServiceMedia: z.string().nullish(),
-    architectureServiceMedia: z.string().nullish(),
-    tourismServiceMedia: z.string().nullish(),
   }),
 });
 
-export const collections = { media, projects, testimonials, faqs, pageCopy };
+export const collections = {
+  media,
+  projects,
+  servicePages,
+  testimonials,
+  faqs,
+  pageCopy,
+};

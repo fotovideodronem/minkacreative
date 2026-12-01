@@ -1,0 +1,35 @@
+{
+  "seoTitle": "O mně | Jakub Minka | Minka Creative",
+  "seoDescription": "Jakub Minka — fotograf a tvůrce videí působící ve Vlašimi, Benešově, Praze a okolí.",
+  "eyebrow": "O mně",
+  "heading": "Jakub Minka",
+  "lead": "Jsem fotograf a tvůrce videí se zaměřením na firmy, stavebnictví, architekturu, obce a akce. Snímky i video tvořím tak, aby se daly prakticky použít na webu, v tisku i na sociálních sítích.",
+  "paragraphs": [
+    "Pracuji u zákazníka i na místě realizace ve Vlašimi, Benešově, Praze a okolí. Před každou zakázkou upřesním účel výstupů, důležité detaily, harmonogram a způsob dodání.",
+    "[DOPLNIT: Krátké reálné zkušenosti, vzdělání, vybavení nebo významné milníky — pouze údaje, které lze doložit.]"
+  ],
+  "portraitMedia": null,
+  "processEyebrow": "Práce",
+  "processHeading": "Jak spolupráce probíhá",
+  "processLead": "Dohoda je jednoduchá a většina rozhodnutí padne ještě před natáčením.",
+  "processSteps": [
+    {
+      "title": "Účel a rozsah",
+      "description": "Upřesníme, kde budou výstupy použité a co musí zachytit."
+    },
+    {
+      "title": "Příprava",
+      "description": "Dohodneme místo, čas, přístup, osoby i případné povolení."
+    },
+    {
+      "title": "Realizace",
+      "description": "Na místě pracuji systematicky podle předem sjednaného plánu."
+    },
+    {
+      "title": "Dodání",
+      "description": "Výstupy upravím a předám ve sjednaném formátu a termínu."
+    }
+  ],
+  "ctaHeading": "Máte projekt nebo konkrétní termín?",
+  "ctaSummary": "Pošlete základní informace o místě, účelu materiálů a předpokládaném termínu. Ozvu se s dalšími dotazy."
+}

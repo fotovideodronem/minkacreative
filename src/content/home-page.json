@@ -1,0 +1,103 @@
+{
+  "seoTitle": "Minka Creative | Fotograf a tvůrce videí — Vlašim, Benešov, Praha",
+  "seoDescription": "[DOPLNIT: Popis titulní stránky — foto, video a dron pro firmy, stavby, reality, obce a akce.]",
+  "hero": {
+    "eyebrow": "Minka Creative · Foto · Video · Dron",
+    "heading": "[DOPLNIT: Hlavní nadpis titulky — krátký a srozumitelný]",
+    "lead": "[DOPLNIT: Jedna stručná věta, co děláš, pro koho a kde působíš.]",
+    "media": null,
+    "videoUrl": "",
+    "primaryCtaLabel": "Nezávazná poptávka",
+    "primaryCtaHref": "/kontakt/",
+    "secondaryCtaLabel": "Portfolio",
+    "secondaryCtaHref": "/portfolio/"
+  },
+  "intro": {
+    "eyebrow": "Přehled",
+    "heading": "[DOPLNIT: Nadpis souhrnu — kdo jsem a komu pomáhám]",
+    "text": "[DOPLNIT: Souhrn na 50 až 80 slov, který přímo odpovídá na otázky: kdo (Jakub Minka / Minka Creative), co (foto, video, dron), pro koho (firmy, stavební firmy a developeři, realitky a architekti, obce, akce a maturitní plesy), kde (Vlašim, Benešov, Středočeský kraj, Praha) a orientační cena od.]",
+    "trustFacts": [
+      {
+        "label": "Zkušenosti",
+        "value": "[OVĚŘIT: 8+ let praxe v foto a video produkci]"
+      },
+      {
+        "label": "Technika a dron",
+        "value": "[OVĚŘIT: Vlastní technika, licence a pojištění pro dron]"
+      },
+      {
+        "label": "Produkce na klíč",
+        "value": "[OVĚŘIT: Kompletní realizace od přípravy po střih]"
+      },
+      {
+        "label": "Působnost",
+        "value": "Vlašim, Benešov, Praha (Pelhřimov, Humpolec, Jihlava, Tábor)"
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "Služby",
+    "heading": "[DOPLNIT: Nadpis sekce služeb — foto, video a dron]",
+    "lead": "[DOPLNIT: Stručný popis hlavních pilířů a rozcestník podle typu zakázky.]",
+    "items": [
+      {
+        "eyebrow": "Foto",
+        "title": "Fotografické služby",
+        "summary": "[DOPLNIT: Jedna věta — co fotíš, v jakých formátech a za jakou dobu dodáváš.]",
+        "href": "/sluzby/foto/",
+        "priceNote": "[DOPLNIT: Od ... Kč]",
+        "media": null
+      },
+      {
+        "eyebrow": "Video",
+        "title": "Videoprodukce",
+        "summary": "[DOPLNIT: Jedna věta — firemní videa, reelsky, reportáže od nápadu po střih.]",
+        "href": "/sluzby/video/",
+        "priceNote": "[DOPLNIT: Od ... Kč]",
+        "media": null
+      },
+      {
+        "eyebrow": "Dron",
+        "title": "Letecké záběry dronem",
+        "summary": "[DOPLNIT: Jedna věta — letecké foto i video pro stavby, reality, obce a akce.]",
+        "href": "/sluzby/dron/",
+        "priceNote": "[DOPLNIT: Od ... Kč]",
+        "media": null
+      }
+    ]
+  },
+  "portfolio": {
+    "eyebrow": "Portfolio",
+    "heading": "[DOPLNIT: Vybrané realizace]",
+    "lead": "[DOPLNIT: Krátký úvod k vybraným zakázkám z reálných projektů.]"
+  },
+  "fullBleed": {
+    "eyebrow": "[DOPLNIT: Štítek celošířkové sekce]",
+    "heading": "[DOPLNIT: Silný vizuální předěl — např. letecké záběry nebo stavby]",
+    "summary": "[DOPLNIT: Jedna až dvě věty přes fotografii s odkazem na konkrétní službu nebo poptávku.]",
+    "media": null,
+    "ctaLabel": "Zjistit více",
+    "ctaHref": "/sluzby/dron/"
+  },
+  "video": {
+    "eyebrow": "Video ukázka",
+    "heading": "[DOPLNIT: Showreel nebo ukázkové video z produkce]",
+    "lead": "[DOPLNIT: Krátký popis videa — externí přehrávač se načte až po kliknutí.]",
+    "media": null
+  },
+  "gallery": {
+    "eyebrow": "Výběr snímků",
+    "heading": "[DOPLNIT: Ukázka z posledních zakázek]",
+    "lead": "Kliknutím na libovolnou fotografii otevřeš náhled přes celou obrazovku.",
+    "media": []
+  },
+  "testimonials": {
+    "eyebrow": "Reference",
+    "heading": "[DOPLNIT: Co říkají klienti]",
+    "lead": "[DOPLNIT: Pouze ověřené a schválené reference ze skutečných zakázek.]"
+  },
+  "cta": {
+    "heading": "",
+    "summary": ""
+  }
+}

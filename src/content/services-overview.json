@@ -1,0 +1,57 @@
+{
+  "seoTitle": "Služby | Minka Creative",
+  "seoDescription": "[DOPLNIT: Přehled foto, video a dronových služeb pro firmy a organizace.]",
+  "eyebrow": "Co nabízím",
+  "heading": "Foto, video a dron",
+  "lead": "Komplexní záznam projektu od jednotlivých snímků až po dynamické video. Volba formátu nastavím podle účelu a cílové skupiny.",
+  "coreServices": [
+    {
+      "title": "Fotografické služby",
+      "summary": "Reportáž, produktová a architektonická fotografie včetně upravených souborů pro web a sociální sítě.",
+      "href": "/sluzby/foto/",
+      "media": null
+    },
+    {
+      "title": "Video produkce",
+      "summary": "Krátká videa, firemní příběhy, reportáže a obsah pro sociální sítě od přípravy po finální záběry.",
+      "href": "/sluzby/video/",
+      "media": null
+    },
+    {
+      "title": "Letecké záběry dronem",
+      "summary": "Orientační pohledy na stavby, areály, obce a krajinu s důrazem na bezpečnost a schválení letu.",
+      "href": "/sluzby/dron/",
+      "media": null
+    }
+  ],
+  "segmentsEyebrow": "Pro konkrétní potřeby",
+  "segmentsHeading": "Řešení podle vašeho projektu",
+  "segmentServices": [
+    {
+      "title": "Pro firmy a značky",
+      "summary": "Promo fotografie, práce pro produkty i obsah pro sociální sítě.",
+      "href": "/pro-firmy/",
+      "media": null
+    },
+    {
+      "title": "Stavební fotoreporty",
+      "summary": "Průběžná dokumentace stavby pro investory, developery a realizační firmy.",
+      "href": "/stavebni-fotoreporty/",
+      "media": null
+    },
+    {
+      "title": "Interiéry a architektura",
+      "summary": "Fotografická prezentace interiérů, exteriérů a architektonických projektů.",
+      "href": "/interiery-architektura/",
+      "media": null
+    },
+    {
+      "title": "Obce, města a turismus",
+      "summary": "Focení míst, akcí a destinací pro veřejnou i propagační komunikaci.",
+      "href": "/obce-mesta-turismus/",
+      "media": null
+    }
+  ],
+  "ctaHeading": "Nevíte přesně, jaký formát zvolit?",
+  "ctaSummary": "Popište účel materiálů a místo realizace. Pomohu navrhnout vhodnou kombinaci fotografií, videa nebo dronu."
+}

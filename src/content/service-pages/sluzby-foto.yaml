@@ -1,0 +1,59 @@
+pageKey: sluzby-foto
+seoTitle: "Fotografické služby | Minka Creative"
+seoDescription: "Fotografie firem, staveb, interiérů, akcí a obcí. Výstupy připravené pro web i tisk."
+eyebrow: "Fotografické služby"
+heading: "Profesní fotografie pro firmy i veřejné projekty"
+lead: "Fotím firmy, produkty, stavby, interiéry, akce a místa. Výsledkem jsou upravené snímky připravené pro web, tisk, sociální sítě i interní použití."
+summary: "Každá zakázka začíná účelem výsledných fotek: prezentace, dokumentace, reklama nebo archiv. Dohodneme místo, světlo, počet výstupů, použití licencovaných souborů a termín dodání."
+specs:
+  - label: "Služba"
+    value: "Reportáž, architektura, promo"
+    isPlaceholder: false
+  - label: "Výstupy"
+    value: "[DOPLNIT: počet upravených fotek]"
+    isPlaceholder: true
+  - label: "Dodání"
+    value: "[DOPLNIT: termín dodání]"
+    isPlaceholder: true
+  - label: "Oblast"
+    value: "Vlašim, Benešov, Praha a okolí"
+    isPlaceholder: false
+benefitsHeading: "Co fotografie umí"
+benefitsLead: ""
+benefits:
+  - title: "Přesně podle účelu"
+    description: "Fotky ladím podle toho, zda budou na webu, ve zprávě, na billboardu nebo v sociálních sítích."
+  - title: "Příprava i editace"
+    description: "Dohodneme rozsah, styl barev, retuš a požadované formáty tak, aby výstupy šly ihned použít."
+  - title: "Průběh i detail"
+    description: "Doplním celkové pohledy o detaily, lidi a procesy, které dávají projektu souvislost."
+  - title: "Long-term spolupráce"
+    description: "Při pravidelném dokumentování lze zachovat jednotný pohled i barevnou identitu."
+galleryHeading: "Ukázky fotografické práce"
+galleryLead: ""
+galleryMedia: []
+processHeading: "Jak spolupráce probíhá"
+processLead: ""
+processSteps:
+  - title: "Krátký briefing"
+    description: "Upřesníme účel fotek, místo, termín, osoby na snímku i požadované výstupy."
+  - title: "Příprava realizace"
+    description: "Dohodneme harmonogram, přístup, světlo, rekvizity a případnou nutnou domluvu míst."
+  - title: "Natáčení"
+    description: "Pracuji přehledně a systematicky, aby byly zachyceny celek i důležité detaily."
+  - title: "Editace a dodání"
+    description: "Fotky upravím, exportuji ve sjednaném formátu a předám jednoduše stahovatelným odkazem."
+projectsHeading: "Související realizace"
+projectsLead: ""
+relatedProjects: []
+faqHeading: "Časté otázky ke službě"
+faqLead: ""
+faq:
+  - question: "Kolik upravených fotek dostanu?"
+    answer: "[DOPLNIT: Rozsah dodávky se stanoví předem podle typu a délky zakázky.]"
+  - question: "Poskytnete fotky ve více formátech?"
+    answer: "Ano, podle dohody exportuji podklad pro web, print i sociální sítě."
+  - question: "Lze fotky použít pro reklamu?"
+    answer: "[DOPLNIT: Licenční podmínky, média, období a území je nutné sjednat před realizací.]"
+ctaHeading: ""
+ctaSummary: ""

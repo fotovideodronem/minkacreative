@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from './Button.astro';
 import SectionHeader from './SectionHeader.astro';
@@ -11,8 +12,7 @@ import FaqAccordion from './FaqAccordion.astro';
 import ContactCtaBand from './ContactCtaBand.astro';
 import Lightbox from './Lightbox.astro';
 import { siteConfig } from '../config/site';
-import type { ServicePageData } from '../types/service';
-import { getPageCopy } from '../utils/pageCopy';
+import type { ServicePageData, ServiceProjectPreview } from '../types/service';
 import {
   getMediaLibrary,
   getMediaRecord,
@@ -26,44 +26,105 @@ import {
 /**
  * Znovupoužitelná šablona stránky služby nebo segmentu (Fáze 4 zadání).
  * Odvozují se z ní podstránky služeb (/sluzby/*) i oborové stránky.
+ * Veškerý obsah načítá z kolekce servicePages (Keystatic) s bezpečným fallbackem na předaná data.
  */
 interface Props {
   data: ServicePageData;
   galleryId: string;
 }
 
+const serviceBadgeLabels: Record<'foto' | 'video' | 'dron', string> = {
+  foto: 'Foto',
+  video: 'Video',
+  dron: 'Dron',
+};
+
 const { data, galleryId } = Astro.props;
 const pageKey = Astro.url.pathname.split('/').filter(Boolean).join('-');
-const pageCopy = await getPageCopy(pageKey);
+const servicePages = await getCollection('servicePages');
+const cmsData = servicePages.find((entry) => entry.id === pageKey)?.data;
 const mediaLibrary = await getMediaLibrary();
+
 const heroMedia = getMediaRecord(
   mediaLibrary,
-  pageCopy?.data.heroMedia,
-  `page copy "${pageKey}" hero`
+  cmsData?.heroMedia,
+  `service page "${pageKey}" hero`
 );
-const galleryMedia = pageCopy?.data.galleryMedia.map((mediaId) =>
+const galleryMedia = cmsData?.galleryMedia.map((mediaId) =>
   toGalleryItem(
-    requireMediaRecord(mediaLibrary, mediaId, `page copy "${pageKey}" gallery`),
-    `page copy "${pageKey}" gallery`
+    requireMediaRecord(mediaLibrary, mediaId, `service page "${pageKey}" gallery`),
+    `service page "${pageKey}" gallery`
   )
 );
 const videoMedia = getMediaRecord(
   mediaLibrary,
-  pageCopy?.data.videoMedia,
-  `page copy "${pageKey}" video`
+  cmsData?.videoMedia,
+  `service page "${pageKey}" video`
 );
+
+let cmsProjects: ServiceProjectPreview[] = [];
+if (cmsData?.relatedProjects?.length) {
+  const allProjects = await getCollection('projects');
+  const projectsById = new Map(allProjects.map((entry) => [entry.id, entry]));
+
+  cmsProjects = cmsData.relatedProjects
+    .map((projectId) => projectsById.get(projectId))
+    .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry))
+    .map((entry) => {
+      const coverMedia = getMediaRecord(
+        mediaLibrary,
+        entry.data.coverMedia,
+        `service "${pageKey}" related project "${entry.id}"`
+      );
+      const image = coverMedia
+        ? requireMediaImage(coverMedia, `service "${pageKey}" related project "${entry.id}"`)
+        : entry.data.cover ?? data.heroImage;
+
+      return {
+        title: entry.data.title,
+        href: `/portfolio/${entry.id}/`,
+        summary: entry.data.summary,
+        image,
+        imageAlt: coverMedia?.alt || entry.data.coverAlt || entry.data.title,
+        year: entry.data.year,
+        location: entry.data.location,
+        services: entry.data.services.map((service) => serviceBadgeLabels[service]),
+        client: entry.data.client,
+        showClientName: entry.data.showClientName,
+        relationship: entry.data.relationship,
+      };
+    });
+}
+
 const pageData: ServicePageData = {
   ...data,
   heroImage: heroMedia ? requireMediaImage(heroMedia, `page "${pageKey}" hero`) : data.heroImage,
   heroImageAlt: heroMedia?.alt || data.heroImageAlt,
   gallery: galleryMedia?.length ? galleryMedia : data.gallery,
   video: videoMedia ? toVideoPreview(videoMedia, `page "${pageKey}" video`) : data.video,
-  seoTitle: pageCopy?.data.seoTitle || data.seoTitle,
-  seoDescription: pageCopy?.data.seoDescription || data.seoDescription,
-  eyebrow: pageCopy?.data.eyebrow || data.eyebrow,
-  title: pageCopy?.data.heading || data.title,
-  summaryLead: pageCopy?.data.lead || data.summaryLead,
-  summaryBody: pageCopy?.data.summary || data.summaryBody,
+  seoTitle: cmsData?.seoTitle || data.seoTitle,
+  seoDescription: cmsData?.seoDescription || data.seoDescription,
+  eyebrow: cmsData?.eyebrow || data.eyebrow,
+  title: cmsData?.heading || data.title,
+  summaryLead: cmsData?.lead || data.summaryLead,
+  summaryBody: cmsData?.summary || data.summaryBody,
+  specs: cmsData?.specs?.length ? cmsData.specs : data.specs,
+  benefitsHeading: cmsData?.benefitsHeading || data.benefitsHeading,
+  benefitsLead: cmsData?.benefitsLead || data.benefitsLead,
+  benefits: cmsData?.benefits?.length ? cmsData.benefits : data.benefits,
+  galleryHeading: cmsData?.galleryHeading || data.galleryHeading,
+  galleryLead: cmsData?.galleryLead || data.galleryLead,
+  processHeading: cmsData?.processHeading || data.processHeading,
+  processLead: cmsData?.processLead || data.processLead,
+  processSteps: cmsData?.processSteps?.length ? cmsData.processSteps : data.processSteps,
+  projectsHeading: cmsData?.projectsHeading || data.projectsHeading,
+  projectsLead: cmsData?.projectsLead || data.projectsLead,
+  projects: cmsProjects.length ? cmsProjects : data.projects,
+  faqHeading: cmsData?.faqHeading || data.faqHeading,
+  faqLead: cmsData?.faqLead || data.faqLead,
+  faq: cmsData?.faq?.length ? cmsData.faq : data.faq,
+  ctaHeading: cmsData?.ctaHeading || data.ctaHeading,
+  ctaSummary: cmsData?.ctaSummary || data.ctaSummary,
 };
 
 const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();

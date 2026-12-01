@@ -1,0 +1,59 @@
+pageKey: fotograf-vlasim
+seoTitle: "Fotograf Vlašim a okolí | Minka Creative"
+seoDescription: "Fotograf a tvůrce videí ve Vlašimi, Benešově a okolí Středočeského kraje."
+eyebrow: "Lokální služba"
+heading: "Fotograf a tvůrce videí Vlašim a okolí"
+lead: "Fotografie i video pro firmy, developery, obce, akce a architektonické projekty ve Vlašimi, Benešově, Středočeském kraji a okolí. Lze domluvit reportážní natáčení, fotky interiérů, firemní obsah i letecké záběry."
+summary: "Základní oblast působení je Vlašim a Benešov se Středočeským krajem. Druhotně realizace nabízím na Vysočině a v Jižních Čechách. Cestovní podmínky a případné doplatky domlouvám předem podle vzdálenosti a rozsahu."
+specs:
+  - label: "Místa"
+    value: "Vlašim, Benešov, Středočeský kraj"
+    isPlaceholder: false
+  - label: "Druhotně"
+    value: "Praha, Vysočina, Jižní Čechy"
+    isPlaceholder: false
+  - label: "Služby"
+    value: "Foto, video, dron"
+    isPlaceholder: false
+  - label: "Cestovné"
+    value: "[DOPLNIT: podmínky]"
+    isPlaceholder: true
+benefitsHeading: "Pro zakázky z regionu"
+benefitsLead: ""
+benefits:
+  - title: "Dostupnost"
+    description: "Základní oblast je Vlašim, Benešov a okolí Středočeského kraje."
+  - title: "Vizuální dokumentace"
+    description: "Focení i natáčení lze spojit do jednoho dne nebo dlouhodobého projektu."
+  - title: "Praktické výstupy"
+    description: "Materiál přizpůsobím webu, sociálním sítím, tiskům i interním dokumentům."
+  - title: "Přehledná příprava"
+    description: "Cestování, termín, přístup i podmínky projednáme před realizací."
+galleryHeading: "Ukázky z regionu"
+galleryLead: ""
+galleryMedia: []
+processHeading: "Jak spolupráce probíhá"
+processLead: ""
+processSteps:
+  - title: "Místo a cíl"
+    description: "Domluvíme lokaci, účel zakázky a požadované výstupy."
+  - title: "Termín"
+    description: "Ověříme dostupnost místa, světlo, počasí i přístup."
+  - title: "Realizace"
+    description: "Pořídíme fotografie i video podle sjednaného harmonogramu."
+  - title: "Dodání"
+    description: "Upravený materiál předáme ve sjednaných formátech."
+projectsHeading: "Související realizace"
+projectsLead: ""
+relatedProjects: []
+faqHeading: "Časté otázky ke službě"
+faqLead: ""
+faq:
+  - question: "Je Vlašim v základní oblasti působení?"
+    answer: "Ano. Vlašim, Benešov a okolí tvoří základní oblast pro realizace."
+  - question: "Funguje cesta i do Prahy?"
+    answer: "Ano. Cena a čas realizace se domluví podle místa a rozsahu zakázky."
+  - question: "Doprovodíte i zakázku mimo Středočeský kraj?"
+    answer: "Ano, druhotně realizace probíhají i na Vysočině a v Jižních Čechách."
+ctaHeading: ""
+ctaSummary: ""

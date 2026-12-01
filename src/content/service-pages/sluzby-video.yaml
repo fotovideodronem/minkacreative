@@ -1,0 +1,59 @@
+pageKey: sluzby-video
+seoTitle: "Video produkce | Minka Creative"
+seoDescription: "Firemní, reportážní a promo video pro web, prezentace i sociální sítě."
+eyebrow: "Video produkce"
+heading: "Firemní a produktové video"
+lead: "Natáčím videa, která ukazují práci firmy, stavbu, akci nebo konkrétní produkt. Výstup přizpůsobím účelu: web, prezentace, reklama nebo sociální síť."
+summary: "Společně stanovíme příběh, rytmus, důležité záběry a požadovanou délku. Od krátkých vertikálních klipů po delší prezentace řeším natáčení i základní postprodukci."
+specs:
+  - label: "Formáty"
+    value: "Horizontální i vertikální"
+    isPlaceholder: false
+  - label: "Délka"
+    value: "[DOPLNIT: typická délka zpracování]"
+    isPlaceholder: true
+  - label: "Dodání"
+    value: "[DOPLNIT: termín dodání]"
+    isPlaceholder: true
+  - label: "Oblast"
+    value: "Vlašim, Benešov, Praha a okolí"
+    isPlaceholder: false
+benefitsHeading: "Co video nabízí"
+benefitsLead: ""
+benefits:
+  - title: "Příprava příběhu"
+    description: "Dohodneme hlavní sdělení, scénář nebo strukturu natáčení ještě před termínem."
+  - title: "Vhodné záběry"
+    description: "Spojíme celkové pohledy, detaily, lidi a běžný průběh práce."
+  - title: "Verze pro kanály"
+    description: "Materiál lze upravit pro web, YouTube nebo krátká videa na sociálních sítích."
+  - title: "Jednotný vzhled"
+    description: "Barevnost, hudbu, titulky a dynamiku ladíme podle značky a cílové skupiny."
+galleryHeading: "Ukázky videa"
+galleryLead: ""
+galleryMedia: []
+processHeading: "Jak spolupráce probíhá"
+processLead: ""
+processSteps:
+  - title: "Cíl a obsah"
+    description: "Určíme sdělení, cílovou skupinu, délku a místa použití videa."
+  - title: "Scénář a termín"
+    description: "Vytvoříme jednoduchý plán záběrů, obsazení, přípravy a harmonogramu."
+  - title: "Natáčení"
+    description: "Na místě zachytíme pohledy potřebné pro stručný a zřetelný příběh."
+  - title: "Střih a dodání"
+    description: "Video upravíme, prodiskutujeme korektury a dodáme ve sjednaných rozměrech."
+projectsHeading: "Související realizace"
+projectsLead: ""
+relatedProjects: []
+faqHeading: "Časté otázky ke službě"
+faqLead: ""
+faq:
+  - question: "Je možné natočit jedno video pro několik sociálních sítí?"
+    answer: "Ano, po domluvě lze připravit horizontální i vertikální nebo čtvercové exporty."
+  - question: "Potřebuji hotový scénář?"
+    answer: "Ne. Společně zvolíme jednoduchou osnovu nebo otázky pro rozhovor."
+  - question: "Kolik korektur je součástí?"
+    answer: "[DOPLNIT: Počet korekturních kol a rozsah střihu stanovíme před smlouvou.]"
+ctaHeading: ""
+ctaSummary: ""

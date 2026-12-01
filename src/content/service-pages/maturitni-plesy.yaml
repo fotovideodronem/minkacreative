@@ -1,0 +1,59 @@
+pageKey: maturitni-plesy
+seoTitle: "Focení a natáčení maturitních plesů | Minka Creative"
+seoDescription: "Reportážní fotografie a maturitní video pro školy a studenty."
+eyebrow: "Maturitní plesy"
+heading: "Fotografie a video z maturitních plesů"
+lead: "Zaznamenávám atmosféru maturitních plesů, důležité okamžiky programu i společné fotografie. Výstupy připravím pro maturanty, školu i propagaci dalšího ročníku."
+summary: "Před plesem dohodneme harmonogram slavnostních momentů, místo skupinových fotek, délku natáčení i způsob předání. U citlivých snímků dětí a mladých dospělých ověřujeme souhlas a oprávnění ke zveřejnění."
+specs:
+  - label: "Výstupy"
+    value: "Fotky, video, promo výběr"
+    isPlaceholder: false
+  - label: "Souhlas"
+    value: "Před zveřejněním ověřit"
+    isPlaceholder: false
+  - label: "Dodání"
+    value: "[DOPLNIT: termín dodání]"
+    isPlaceholder: true
+  - label: "Oblast"
+    value: "Vlašim, Benešov, Praha a okolí"
+    isPlaceholder: false
+benefitsHeading: "Co z plesu přináším"
+benefitsLead: ""
+benefits:
+  - title: "Důležité momenty"
+    description: "Zachytím zahájení, předání, tanec i další domluvené body programu."
+  - title: "Skupinové fotografie"
+    description: "Připravíme jasný harmonogram, aby vznikly přehledné výstupy pro všechny."
+  - title: "Atmosféra večera"
+    description: "Doplňuji portréty a reportážní snímky o detaily prostoru a programu."
+  - title: "Případně maturitní video"
+    description: "Krátké nebo dlouhé zpracování lze domluvit podle účelu a rozpočtu."
+galleryHeading: "Ukázky plesových snímků"
+galleryLead: ""
+galleryMedia: []
+processHeading: "Jak spolupráce probíhá"
+processLead: ""
+processSteps:
+  - title: "Domluva programu"
+    description: "Předáme si harmonogram a seznam klíčových momentů a osob."
+  - title: "Příprava míst"
+    description: "Určíme místo fotek, prostor pro osvětlení a orientační pořadí."
+  - title: "Samotný ples"
+    description: "Zachytím slavnostní program i atmosféru bez rušení události."
+  - title: "Dodání"
+    description: "Fotky a případně video upravíme a předáme podle domluvy."
+projectsHeading: "Související realizace"
+projectsLead: ""
+relatedProjects: []
+faqHeading: "Časté otázky ke službě"
+faqLead: ""
+faq:
+  - question: "Funguje i focení pouze části programu?"
+    answer: "Ano. Rozsah lze nastavit podle délky plesu a potřeb školy."
+  - question: "Kdy se mají pořizovat skupinové fotografie?"
+    answer: "Časově je vhodné vymezit před zahájením taneční části nebo během přesného programu."
+  - question: "Jak se řeší zveřejnění fotek?"
+    answer: "Souhlasy a způsob zveřejnění ověřujeme s organizátorem před použitím materiálů."
+ctaHeading: ""
+ctaSummary: ""

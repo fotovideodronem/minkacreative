@@ -1,0 +1,59 @@
+pageKey: sluzby-dron
+seoTitle: "Letecké záběry dronem | Minka Creative"
+seoDescription: "Letecké fotografie a video ze staveb, areálů, obcí a krajiny."
+eyebrow: "Dron"
+heading: "Letecké záběry ze staveb, areálů a míst"
+lead: "Dronem pořizujeme letecké fotografie i video dokumentující stavbu, areál, krajinu nebo akci. Výsledné materiály jsou vhodné pro prezentaci, archiv i průběžnou reportáž."
+summary: "Bezpečnost a povolení letu jsou součástí přípravy. Podle prostoru, větrných podmínek a účelu zvolíme vhodnou trasu a konečný pohled. Přímé lety nad lidmi ani mimo sjednané podmínky nepodstupujeme."
+specs:
+  - label: "Výstupy"
+    value: "Foto a video"
+    isPlaceholder: false
+  - label: "Příprava"
+    value: "Kontrola prostoru a podmínek"
+    isPlaceholder: false
+  - label: "Dodání"
+    value: "[DOPLNIT: termín dodání]"
+    isPlaceholder: true
+  - label: "Oblast"
+    value: "Vlašim, Benešov, Praha a okolí"
+    isPlaceholder: false
+benefitsHeading: "Co letecké záběry přinášejí"
+benefitsLead: ""
+benefits:
+  - title: "Přehled o místě"
+    description: "Ukážou celý areál, polohu stavby, terén i okolí srozumitelněji než povrchové fotky."
+  - title: "Dokumentace průběhu"
+    description: "Pravidelné snímky pomohou porovnat jednotlivé fáze realizace."
+  - title: "Prezentace projektu"
+    description: "Materiály se hodí pro web, reportáže, prezentace i sociální sítě."
+  - title: "Bezpečná příprava"
+    description: "Před letem ověřím prostor, povinnosti, počasí i další omezení provozu."
+galleryHeading: "Ukázky letecké práce"
+galleryLead: ""
+galleryMedia: []
+processHeading: "Jak spolupráce probíhá"
+processLead: ""
+processSteps:
+  - title: "Domluva účelu"
+    description: "Upřesníme místo, požadované pohledy, výstupy a termín."
+  - title: "Kontrola letu"
+    description: "Ověřím podmínky, omezení, přístup a bezpečný provoz dronu."
+  - title: "Pořízení záběrů"
+    description: "Zachytíme celkové pohledy i pohyby a detaily podle přípravy."
+  - title: "Editace a export"
+    description: "Materiál upravím a dodám ve sjednaném rozlišení či formátu."
+projectsHeading: "Související realizace"
+projectsLead: ""
+relatedProjects: []
+faqHeading: "Časté otázky ke službě"
+faqLead: ""
+faq:
+  - question: "Lze létat nad každým areálem?"
+    answer: "Ne. Před letem ověřujeme omezení, povolení, pozemek a aktuální podmínky."
+  - question: "Co ovlivňuje termín realizace?"
+    answer: "Nejvíce počasí, omezení vzdušného prostoru a nutnost přípravných souhlasů."
+  - question: "Dodáváte i video ze záběrů dronu?"
+    answer: "Ano. Rozsah střihu i použité pohledy lze domluvit podle účelu."
+ctaHeading: ""
+ctaSummary: ""

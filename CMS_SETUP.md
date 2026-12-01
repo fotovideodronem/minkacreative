@@ -1,61 +1,50 @@
-# CMS setup
+# CMS setup (Keystatic)
 
-The site uses Keystatic. In local development, start Astro with `npm run dev` and open
-`http://localhost:4321/keystatic/`. Local mode writes edits to the project files; it
-does not publish them. Commit and push those changes to trigger a production build.
+Web používá **Keystatic**. V lokálním vývoji spusť Astro příkazem `npm run dev` a otevři
+`http://localhost:4321/keystatic/`. Lokální režim zapisuje úpravy přímo do souborů projektu
+(nepublikuje je — pro nasazení je potřeba změny commitnout a pushnout).
 
-The production CMS uses Keystatic GitHub mode and requires the site to run on
-Cloudflare Workers. The Worker serves the pre-rendered website as static assets and
-only runs server code for Keystatic and other dynamic routes.
+V produkci běží Keystatic v **GitHub módu** na Cloudflare Workers
+(`https://minka-creative.minka-creative.workers.dev/keystatic/`). Worker servíruje
+předrenderovaný statický web a serverový kód spouští pouze pro Keystatic a dynamické trasy.
 
-## Cloudflare
+## Kam se ukládají fotky a videa
 
-Create a Cloudflare Worker deployment from this repository and use:
+- **Fotky a náhledy videí (postery):**
+  Při nahrání přes **Knihovnu médií (`media`)** se originál uloží do složky `src/assets/media/`
+  a metadata do `src/content/media/*.yaml` přímo v GitHub repozitáři `fotovideodronem/minkacreative`.
+  Při buildu Astro (`astro:assets`) ze zdrojové fotky automaticky vytvoří optimalizované
+  varianty **WebP a AVIF** v několika rozlišeních.
+  *Tip:* Nahrávej exportované fotky v rozumné webové velikosti (např. delší strana 2400–3000 px,
+  JPEG ~85 %, cca 0,5–2 MB/ks), aby repozitář zůstal rychlý.
+- **Dlouhá videa:**
+  Do Gitu se nenahrávají. V Knihovně médií vyber `Typ média = Video (odkaz)`, nahraj náhledový
+  obrázek (poster) a vlož URL z **YouTube, Vimeo nebo Bunny Stream** (případně přímé MP4).
+- **Hero video smyčka na titulce:**
+  Krátká smyčka bez zvuku (6–10 s, do ~4 MB) se nastavuje volitelným polem `Hero video smyčka`
+  v sekci **Titulní stránka (/)** jako URL (např. z externího CDN / Cloudflare R2 nebo `public/video/...`).
+
+## Co jde v CMS upravovat
+
+- **Média a portfolio:**
+  - `Knihovna médií`: fotky, postery, videa (URL + délka), `alt` texty, popisky, SEO pole.
+  - `Portfolio projekty`: metadata, kategorie, služby, galerie a video z knihovny médií, propojení na referenci, popis projektu.
+  - `Reference` a `Časté dotazy (/faq/)`.
+- **Stránky webu:**
+  - `Titulní stránka (/)`: všechny texty, hero (vč. video smyčky), souhrn, fakta důvěry, 3 karty služeb (vč. cen od a fotek), celošířková sekce, video, galerie i nadpisy sekcí.
+  - `Přehled služeb (/sluzby/)`: úvod, 3 hlavní služby, 4 oborová řešení (texty i fotky), CTA.
+  - `Stránky služeb a oborů`: kompletní obsah všech 10 podstránek (`/sluzby/foto/`, `/sluzby/video/`, `/sluzby/dron/`, `/pro-firmy/`, `/stavebni-fotoreporty/`, `/interiery-architektura/`, `/obce-mesta-turismus/`, `/eventy/`, `/maturitni-plesy/`, `/fotograf-vlasim/`) vč. parametrů (cen od, dodání), přínosů, galerií, videa, kroků spolupráce, výběru souvisejících projektů, lokálního FAQ a CTA.
+  - `Stránka O mně (/o-mne/)`: úvod, odstavce, portrétní fotka, kroky spolupráce, CTA.
+  - `Ostatní stránky`: SEO a hlavičky pro `/portfolio/`, `/reference/`, `/faq/`, `/kontakt/`, `/dekuji/`.
+  - `Ochrana osobních údajů`: nadpis, úvod a jednotlivé odstavce zásad.
+- **Nastavení:**
+  - `Kontakty a globální nastavení`: telefon, e-mail, IČO, oblast působení, sociální sítě, loga klientů, výchozí texty spodního CTA pásu, nastavení formuláře (Formspree) a analytiky (Plausible / Umami).
+
+## Cloudflare & GitHub přihlášení
 
 - Build command: `npm run build`
-- Deploy command: `npx wrangler deploy`
-
-Or deploy manually with `npm run cf:deploy`. Keep the account on the Workers Free
-plan; the current Free limits include 100,000 Worker requests per day and 10 ms CPU
-per invocation. Static asset requests are free and unlimited. The build uses local
-image processing to avoid a Cloudflare Images binding.
-
-## GitHub sign-in
-
-Create the GitHub App from local development; Keystatic does not allow the initial
-App-creation flow on the production Worker. The local dev script uses Node.js for
-Keystatic API routes, while production builds continue to use Cloudflare Workers.
-From the project root, run:
-
-```sh
-PUBLIC_KEYSTATIC_STORAGE=github npm run dev -- --host 127.0.0.1 --port 4322
-```
-
-Open `http://127.0.0.1:4322/keystatic/`. If the GitHub setup prompt is not shown,
-open `http://127.0.0.1:4322/api/keystatic/github/login` directly. Follow the setup
-flow to create the app and install it with access to `jakubminka/minkacreative`.
-Keystatic writes the generated values to the local `.env` file, which is ignored by
-Git.
-
-In the Cloudflare dashboard, open **Workers & Pages → minka-creative → Settings →
-Variables and Secrets**. Add `KEYSTATIC_GITHUB_CLIENT_ID`,
-`KEYSTATIC_GITHUB_CLIENT_SECRET`, and `KEYSTATIC_SECRET` as secrets. The public app
-slug is configured as a regular variable in `wrangler.jsonc`. Never commit or share
-the secret values. After changing secrets, deploy with `npm run cf:deploy`, then
-open `/keystatic/` on the deployed site and sign in with GitHub.
-
-When GitHub storage is active, saving an entry writes it to the repository. The
-Cloudflare Git integration should then rebuild and deploy the site from the updated
-default branch.
-
-## Editable content
-
-- Portfolio projects: title, metadata, galleries, video, SEO fields and project copy.
-- Testimonials and FAQ entries: content and publication/order fields.
-- Page copy: SEO title/description and hero heading/lead for entries in
-  `src/content/page-copy/`.
-- Contacts, social links and client logos: the **Kontakty a odkazy** singleton.
-
-The page-copy collection currently edits the headline, intro and SEO content rather
-than every body section on every page. Layouts, service detail blocks and styles
-remain in Astro components.
+- Deploy command: `npx wrangler deploy` (nebo lokálně `npm run cf:deploy`)
+- V Cloudflare dashboardu (**Workers & Pages → minka-creative → Settings → Variables and Secrets**)
+  jsou nastavené tajné proměnné `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET` a `KEYSTATIC_SECRET`.
+- Ve `wrangler.jsonc` je nastaven `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`.
+- Repozitář pro GitHub storage v `keystatic.config.ts`: `fotovideodronem/minkacreative`.
