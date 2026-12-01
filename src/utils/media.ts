@@ -67,6 +67,8 @@ export function toGalleryItem(
   return {
     image: requireMediaImage(record, context),
     alt: record.alt,
+    title: record.title,
+    description: record.description || undefined,
     caption: record.caption || undefined,
     videoUrl: record.kind === 'video' ? requireVideoUrl(record, context) : undefined,
     seoTitle: record.seoTitle,
@@ -103,8 +105,9 @@ export function toMediaStructuredData(
   const imageUrl = siteUrl
     ? new URL(item.image.src, siteUrl).toString()
     : item.image.src;
-  const name = item.seoTitle || item.caption || item.alt;
-  const description = item.seoDescription || item.caption || item.alt;
+  const name = item.seoTitle || item.title || item.caption || item.alt;
+  const description =
+    item.seoDescription || item.description || item.caption || item.alt;
 
   if (item.videoUrl) {
     const video = parseVideoSource(item.videoUrl);

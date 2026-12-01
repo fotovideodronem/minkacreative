@@ -9,6 +9,8 @@ import type { ImageMetadata } from 'astro';
 export interface GalleryItem {
   image: ImageMetadata;
   alt: string;
+  title?: string;
+  description?: string;
   caption?: string;
   videoUrl?: string;
   seoTitle?: string | null;
@@ -39,7 +41,11 @@ const resolvedItems = await Promise.all(
       lightboxSrc: fullImage.src,
       lightboxWidth: fullImage.attributes.width ?? item.image.width,
       lightboxHeight: fullImage.attributes.height ?? item.image.height,
-      lightboxCaption: [item.caption, item.credit ? `© ${item.credit}` : undefined]
+      lightboxCaption: [
+        item.title,
+        item.description || item.caption,
+        item.credit ? `© ${item.credit}` : undefined,
+      ]
         .filter(Boolean)
         .join(' · '),
     };
@@ -97,10 +103,17 @@ const resolvedItems = await Promise.all(
           )}
         </button>
 
-        {(item.caption || item.credit) && (
+        {(item.title || item.description || item.caption || item.credit) && (
           <figcaption class="caption masonry-item__caption">
-            {item.caption}
-            {item.credit && <span> © {item.credit}</span>}
+            {item.title && <span class="masonry-item__caption-title">{item.title}</span>}
+            {(item.description || item.caption) && (
+              <span class="masonry-item__caption-description">
+                {item.description || item.caption}
+              </span>
+            )}
+            {item.credit && (
+              <span class="masonry-item__caption-credit">© {item.credit}</span>
+            )}
           </figcaption>
         )}
       </figure>
@@ -210,13 +223,12 @@ const resolvedItems = await Promise.all(
   }
 
   .masonry-item {
+    position: relative;
     min-width: 0;
     min-height: 0;
     height: 100%;
     margin: 0;
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-    gap: var(--space-2);
+    display: block;
   }
 
   .masonry-item__trigger {
@@ -238,6 +250,12 @@ const resolvedItems = await Promise.all(
 
   .masonry-item__trigger:hover {
     border-color: var(--color-accent);
+  }
+
+  .masonry-item__trigger :global(picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   :global(img.masonry-item__img) {
@@ -268,6 +286,35 @@ const resolvedItems = await Promise.all(
   }
 
   .masonry-item__caption {
-    padding-inline: var(--space-1);
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-8) var(--space-4) var(--space-3);
+    color: var(--color-media-text);
+    background: linear-gradient(180deg, transparent, var(--color-media-surface) 38%);
+    pointer-events: none;
+  }
+
+  .masonry-item__caption-title {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    line-height: var(--leading-tight);
+  }
+
+  .masonry-item__caption-description,
+  .masonry-item__caption-credit {
+    font-size: var(--text-xs);
+    line-height: var(--leading-snug);
+    color: var(--color-media-text-muted);
+  }
+
+  .masonry-item__caption-description {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
   }
 </style>
