@@ -103,16 +103,17 @@ const resolvedItems = await Promise.all(
           )}
         </button>
 
-        {(item.title || item.description || item.caption || item.credit) && (
+        {(item.title || item.seoTitle || item.alt || item.description || item.caption) && (
           <figcaption class="caption masonry-item__caption">
-            {item.title && <span class="masonry-item__caption-title">{item.title}</span>}
+            {(item.title || item.seoTitle || item.alt) && (
+              <span class="masonry-item__caption-title">
+                {item.title || item.seoTitle || item.alt}
+              </span>
+            )}
             {(item.description || item.caption) && (
               <span class="masonry-item__caption-description">
                 {item.description || item.caption}
               </span>
-            )}
-            {item.credit && (
-              <span class="masonry-item__caption-credit">© {item.credit}</span>
             )}
           </figcaption>
         )}
@@ -291,10 +292,10 @@ const resolvedItems = await Promise.all(
     bottom: 0;
     z-index: 1;
     display: grid;
-    gap: var(--space-1);
-    padding: var(--space-8) var(--space-4) var(--space-3);
-    color: var(--color-media-text);
-    background: linear-gradient(180deg, transparent, var(--color-media-surface) 38%);
+    gap: 0;
+    padding: var(--space-3) var(--space-4);
+    color: #fff;
+    font-family: var(--font-sans);
     pointer-events: none;
   }
 
@@ -302,19 +303,16 @@ const resolvedItems = await Promise.all(
     font-size: var(--text-sm);
     font-weight: var(--font-semibold);
     line-height: var(--leading-tight);
-  }
-
-  .masonry-item__caption-description,
-  .masonry-item__caption-credit {
-    font-size: var(--text-xs);
-    line-height: var(--leading-snug);
-    color: var(--color-media-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .masonry-item__caption-description {
-    display: -webkit-box;
+    font-size: var(--text-xs);
+    line-height: var(--leading-snug);
     overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 </style>
